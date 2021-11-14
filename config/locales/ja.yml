@@ -3,6 +3,7 @@ ja:
     messages:
       taken_in_past: 'は既に使われています。'
       equal_to_current_password: 'は現在のパスワードと異なるものである必要があります。'
+      equal_to_email: 'メールとは異なる必要があります'
       password_complexity:
         digit:
           one: は最低1つの数字を含む必要があります。
@@ -18,7 +19,7 @@ ja:
           other: は最低%{count}つの大文字英字を含む必要があります。
   devise:
     invalid_captcha: 'キャプチャ入力が不正です。'
-    invalid_security_question: 'セキュリティ質問に対すつ回答が不正です。'
+    invalid_security_question: 'セキュリティ質問に対する回答が不正です。'
     paranoid_verify:
       code_required: 'サポートチームに提供された認証コードを入力してください。'
     password_expired:
