@@ -3,16 +3,17 @@
 source 'https://rubygems.org'
 gemspec
 
-# Oldest Rails version getting security patches is 5.2
-gem 'minitest-rails', '~> 5.2.0'
-gem 'railties', '~> 5.2.6'
+# Oldest Rails version getting security patches is 7.0
+gem 'minitest-rails', '~> 7.0.0'
+gem 'railties', '~> 7.0.0'
 
 group :active_record do
-  gem 'sqlite3'
+  gem 'pg'
+  gem 'sqlite3', '~> 2.7'
 end
 
 group :mongoid do
-  gem 'mongoid', '~> 7.3'
+  gem 'mongoid', '~> 9.0'
 
   group :test do
     gem 'database_cleaner-mongoid', '~> 2.0'
@@ -26,3 +27,7 @@ end
 group :test do
   gem 'rails-controller-testing'
 end
+
+# Dependencies for Ruby 3.4 and up
+gem 'bigdecimal', require: false
+gem 'drb', require: false

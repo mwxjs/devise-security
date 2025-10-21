@@ -10,6 +10,11 @@ module DeviseSecurity::Patches
 
     private
 
+    # Checks the validity of the captcha provided in the parameters.
+    # If the captcha is invalid, sets a flash alert message and redirects to the new action.
+    #
+    # @see DeviseSecurity::Patches.apply for the controllers that include this method
+    # @return [void]
     def check_captcha
       Rails.logger.info("#{Time.now}: check_captcha in EasyCaptcha. session[:captcha].to_s.upcase: #{session[:captcha].to_s.upcase} and params[:captcha].to_s: #{params[:captcha].to_s}.")
       return if valid_captcha_if_defined?(params[:captcha])

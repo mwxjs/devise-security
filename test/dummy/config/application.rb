@@ -3,7 +3,6 @@
 require File.expand_path('boot', __dir__)
 
 require 'action_mailer/railtie'
-require 'action_mailer/railtie'
 require 'rails/test_unit/railtie'
 DEVISE_ORM = ENV.fetch('DEVISE_ORM', 'active_record').to_sym
 
@@ -22,9 +21,6 @@ module RailsApp
     config.autoload_paths += ["#{config.root}/app/#{DEVISE_ORM}"]
     config.autoload_paths += ["#{config.root}/lib"]
 
-    config.assets.enabled = true
-
-    config.assets.version = '1.0'
     config.secret_key_base = 'foobar'
   end
 end

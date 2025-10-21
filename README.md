@@ -1,7 +1,7 @@
 # Devise Security
 
-[![Build Status](https://travis-ci.org/devise-security/devise-security.svg?branch=master)](https://travis-ci.org/devise-security/devise-security)
-[![Coverage Status](https://coveralls.io/repos/github/devise-security/devise-security/badge.svg?branch=master)](https://coveralls.io/github/devise-security/devise-security?branch=master)
+[![Build Status](https://github.com/devise-security/devise-security/actions/workflows/test_suite.yml/badge.svg?branch=main)](https://github.com/devise-security/devise-security/actions/workflows/test_suite.yml)
+[![Coverage Status](https://coveralls.io/repos/github/devise-security/devise-security/badge.svg?branch=master)](https://coveralls.io/github/devise-security/devise-security?branch=main)
 [![Maintainability](https://api.codeclimate.com/v1/badges/ace7cd003a0db8bffa5a/maintainability)](https://codeclimate.com/github/devise-security/devise-security/maintainability)
 
 A [Devise](https://github.com/heartcombo/devise) extension to add additional
@@ -37,7 +37,7 @@ automated mass creation and brute forcing of accounts harder)
 
 ## Getting started
 
-Devise Security works with Devise on Rails >= 5.2. You can add it to your
+Devise Security works with Devise on Rails >= 7.0. You can add it to your
 Gemfile after you successfully set up Devise (see
 [Devise documentation](https://github.com/heartcombo/devise)) with:
 
@@ -89,6 +89,8 @@ Devise.setup do |config|
   # config.expire_password_after = 3.months | true | false
 
   # Need 1 char each of: A-Z, a-z, 0-9, and a punctuation mark or symbol
+  # You may use "digits" in place of "digit" and "symbols" in place of
+  # "symbol" based on your preference
   # config.password_complexity = { digit: 1, lower: 1, symbol: 1, upper: 1 }
 
   # Number of old passwords in archive
@@ -127,6 +129,9 @@ Devise.setup do |config|
 
   # Allow passwords to be equal to email (false, true)
   # config.allow_passwords_equal_to_email = false
+
+  # paranoid_verification will regenerate verification code after failed attempt
+  # config.paranoid_code_regenerate_after_attempt = 10
 end
 ```
 
@@ -321,7 +326,7 @@ end
 ## Requirements
 
 - Devise (<https://github.com/heartcombo/devise>)
-- Rails 5.2 onwards (<http://github.com/rails/rails>)
+- Rails 7.0 onwards (<http://github.com/rails/rails>)
 - recommendations:
   - `autocomplete-off` (<http://github.com/phatworx/autocomplete-off>)
   - `easy_captcha` (<http://github.com/phatworx/easy_captcha>)
@@ -355,7 +360,7 @@ See also
 
 ## Contributing to devise-security
 
-- Check out the latest master to make sure the feature hasn't been implemented
+- Check out the latest main to make sure the feature hasn't been implemented
   or the bug hasn't been fixed yet
 - Check out the issue tracker to make sure someone already hasn't requested it
   and/or contributed it
@@ -373,19 +378,37 @@ See also
 Standard tests can be invoked using `rake`. To run the tests against the
 `mongoid` ORM, use `DEVISE_ORM=mongoid rake` while `mongodb` is running.
 
+## Appraisal
+
+It is possible to locally run the tests against multiple versions of Rails by using `appraisal`.
+
+```sh
+export DEVISE_ORM=active_record # or mongoid. Default is active_record
+bundle exec appraisal # installs dependencies for each Rails version
+bundle exec appraisal update # if updating dependencies is necessary
+bundle exec appraisal generate # to regenerate the appraisal gemfiles (if necessary)
+bundle exec appraisal rake # run the tests for each Rails version
+```
+
 ## Maintenance Policy
 
-We are committed to maintain support for `devise-security` for all normal or
+We are committed to maintaining support for `devise-security` for all normal or
 security maintenance versions of the Ruby language
 [as listed here](https://www.ruby-lang.org/en/downloads/branches/), and for the
 Ruby on Rails framework
 [as per their maintenance policy](https://rubyonrails.org/maintenance/).
 
-In order to avoid introducing bugs caused by backwardly incompatible Ruby
-language features, it is highly recommended that all development work be done
-using the oldest supported ruby version. The contents of the `.ruby-version`
-file should reflect this.
+To avoid introducing bugs caused by backwardly incompatible Ruby language features, it is highly recommended that all
+development work be done using the oldest supported Ruby version. In order for the devcontainer to build properly the
+ruby version in `.ruby-version` should be the oldest version that supports installing dependencies for all of the
+supported Rails versions.
 
 ## Copyright
 
-Copyright (c) 2011-2017 Marco Scholl. See LICENSE.txt for further details.
+Copyright (c) 2017-2025 Dillon Welch & Kevin Olbrich.
+
+Copyright (c) 2011-2017 Marco Scholl as the project [`devise_security_extension`](https://github.com/phatworx/devise_security_extension).
+
+This repo was created as a fork from [b2ee978a](https://github.com/phatworx/devise_security_extension/commit/b2ee978af7d49f0fb0e7271c6ac074dfb4d39353).
+
+See LICENSE.txt for further details.

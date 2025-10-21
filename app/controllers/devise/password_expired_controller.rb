@@ -3,8 +3,8 @@
 class Devise::PasswordExpiredController < DeviseController
   before_action :verify_requested_format!
   skip_before_action :handle_password_change
-  before_action :skip_password_change, only: [:show, :update]
-  prepend_before_action :authenticate_scope!, only: [:show, :update]
+  before_action :skip_password_change, only: %i[show update]
+  prepend_before_action :authenticate_scope!, only: %i[show update]
 
   def show
     respond_with(resource)
@@ -20,26 +20,43 @@ class Devise::PasswordExpiredController < DeviseController
   # @see https://github.com/devise-security/devise-security/pull/111
   def update
     resource.extend(Devise::Models::DatabaseAuthenticatablePatch)
-    if resource.update_with_password(resource_params)
+    resource.update_with_password(resource_params)
+
+    yield resource if block_given?
+
+    if resource.errors.empty?
       warden.session(scope)['password_expired'] = false
       set_flash_message :notice, :updated
       bypass_sign_in resource, scope: scope
-      respond_with({}, location: stored_location_for(scope) || :root)
+      respond_with({}, location: after_password_expired_update_path_for(resource))
     else
       clean_up_passwords(resource)
       respond_with(resource, action: :show)
     end
   end
 
+  # Allows you to customize where the user is sent to after the update action
+  # successfully completes.
+  #
+  # Defaults to the request's original path, and then `root` if that is `nil`.
+  #
+  # @param resource [ActiveModel::Model] Devise `resource` model for logged in user.
+  #
+  # @return [String, Symbol] The path that the user will be sent to.
+  def after_password_expired_update_path_for(_resource)
+    stored_location_for(scope) || :root
+  end
+
   private
 
   def skip_password_change
     return if !resource.nil? && resource.need_change_password?
+
     redirect_to :root
   end
 
   def resource_params
-    permitted_params = [:current_password, :password, :password_confirmation]
+    permitted_params = %i[current_password password password_confirmation]
 
     params.require(resource_name).permit(*permitted_params)
   end
